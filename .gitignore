@@ -1,31 +1,40 @@
-# ROS2 编译产物
+# ROS2 编译产物与运行日志
 build/
 install/
 log/
 devel/
 
+# ROS 与仿真缓存
+.ros/
+.gazebo/
+.ignition/
+
 # Python 缓存
 __pycache__/
 *.pyc
 *.pyo
+*.pyd
 
-# 仿真与运行缓存
-.gazebo/
-.ros/
-
-# 日志、bag与中间地图
+# 大文件：数据包、原始点云、视频
 *.bag
 *.bag2
+*.pcd
 *.pgm.raw
 *.bt
-*.pcd
+*.mp4
+*.avi
 
 # 本地私密配置
 *.local.yaml
 .env
 *.secret
 
-# 大体积输出目录
-outputs/
-*.tar.gz
-*.zip
+# 编辑器与IDE配置
+.vscode/
+.idea/
+*.swp
+*~
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
