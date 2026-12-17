@@ -1,4 +1,4 @@
-# ROS2 编译产物与运行日志
+# ROS2 编译产物
 build/
 install/
 log/
@@ -9,17 +9,11 @@ __pycache__/
 *.pyc
 *.pyo
 
-# 仿真与环境缓存
+# 仿真与运行缓存
 .gazebo/
 .ros/
 
-# 编辑器本地配置
-.vscode/
-.idea/
-*.swp
-*~
-
-# 大文件：数据包、原始地图、权重
+# 日志、bag与中间地图
 *.bag
 *.bag2
 *.pgm.raw
@@ -30,3 +24,8 @@ __pycache__/
 *.local.yaml
 .env
 *.secret
+
+# 大体积输出目录
+outputs/
+*.tar.gz
+*.zip
