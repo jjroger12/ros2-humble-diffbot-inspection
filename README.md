@@ -179,3 +179,21 @@ ros2 action send_goal /follow_waypoints nav2_msgs/action/FollowWaypoints "{
    - 确认 bt_navigator 处于 `active` 状态
    - 确认 `/navigate_to_pose` 动作服务正常存在
    - 检查目标点是否落在障碍物上或处于不可达区域
+
+## 核心话题清单
+| 话题名 | 消息类型 | 发布者 | 说明 |
+|--------|----------|--------|------|
+| `/scan` | sensor_msgs/LaserScan | Gazebo 激光插件 | 2D 激光雷达数据，10Hz |
+| `/odom` | nav_msgs/Odometry | Gazebo 里程计插件 | 底盘里程计位姿，30Hz |
+| `/map` | nav_msgs/OccupancyGrid | map_server | 静态栅格地图，锁存发布 |
+| `/tf` | tf2_msgs/TFMessage | AMCL / 仿真 | 坐标变换链 |
+| `/plan` | nav_msgs/Path | planner_server | 全局规划路径 |
+| `/local_plan` | nav_msgs/Path | controller_server | 局部实时路径 |
+| `/cmd_vel` | geometry_msgs/Twist | controller_server | 速度控制指令 |
+
+## 坐标帧链
+`map → odom → base_link → laser_link`
+- `map`：全局世界坐标系，AMCL 发布
+- `odom`：里程计坐标系，仿真底盘发布
+- `base_link`：机器人底盘中心
+- `laser_link`：激光雷达安装位置
