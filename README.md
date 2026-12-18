@@ -1,5 +1,11 @@
 # ROS2 差速移动机器人自主巡检仿真项目
 
+<div align="center">
+![自主巡检导航演示](docs/images/navigation_demo.gif)
+<p><em>ROS2 Humble 差速机器人 · 激光SLAM · Nav2自主导航 · 多点巡检</em></p>
+</div>
+
+
 基于 ROS2 Humble 实现的差速轮式移动机器人全链路仿真项目，覆盖机器人建模、Gazebo 物理仿真、激光 SLAM 建图、AMCL 自主定位、Nav2 路径规划与运动控制、多点自动巡检完整功能，可直接用于二次开发与场景验证。
 
 ## 功能特性
