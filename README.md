@@ -1,23 +1,48 @@
-# ROS2 差速移动机器人自主巡检仿真项目
-
 <div align="center">
-![自主巡检导航演示](docs/images/navigation_demo.gif)
-<p><em>ROS2 Humble 差速机器人 · 激光SLAM · Nav2自主导航 · 多点巡检</em></p>
+
+# 🤖 ROS2 差速移动机器人自主巡检仿真项目
+
+### 🔥 激光 SLAM 建图 · AMCL 全局定位 · Nav2 自主导航 · 多点巡检 · 全链路闭环
+
+<img src="docs/images/navigation_demo.gif" alt="自主巡检导航演示" width="760">
+
+<p><em>差速轮式移动机器人 · Gazebo 物理仿真 · Cartographer 建图 · Nav2 导航栈</em></p>
+
+[![ROS 2 Humble](https://img.shields.io/badge/ROS2-Humble-383E8C?logo=ros&logoColor=white)](https://docs.ros.org/en/humble/)
+[![Gazebo](https://img.shields.io/badge/Simulator-Gazebo-E38001?logoColor=white)](https://gazebosim.org/)
+[![Cartographer](https://img.shields.io/badge/SLAM-Cartographer-2EAF4B?logoColor=white)](https://google-cartographer.readthedocs.io/)
+[![Nav2](https://img.shields.io/badge/Nav-Nav2-3C9A3C?logoColor=white)](https://navigation.ros.org/)
+[![License](https://img.shields.io/badge/License-Apache%202.0-0B7A75?logoColor=white)](LICENSE)
+
 </div>
 
+---
 
-基于 ROS2 Humble 实现的差速轮式移动机器人全链路仿真项目，覆盖机器人建模、Gazebo 物理仿真、激光 SLAM 建图、AMCL 自主定位、Nav2 路径规划与运动控制、多点自动巡检完整功能，可直接用于二次开发与场景验证。
+## 📌 项目简介
 
-## 功能特性
+基于 **ROS2 Humble** 实现的差速轮式移动机器人**全链路仿真项目**：从机器人 URDF 建模、Gazebo 物理仿真、Cartographer 激光 SLAM 建图，到 AMCL 自主定位、Nav2 路径规划与运动控制，再到**多点自动巡检**，端到端可跑通，可直接用于二次开发与场景验证。
 
-- 差速驱动机器人 URDF/Xacro 模型，搭载 2D 激光雷达与里程计
-- Gazebo 物理仿真环境，支持碰撞检测、传感器数据真实模拟
-- Cartographer 激光 SLAM 建图，输出标准二维栅格地图
-- AMCL 自适应蒙特卡洛定位，融合激光与里程计实现全局位姿估计
-- Nav2 完整导航栈，包含全局规划、局部 DWB 控制、行为树调度、故障恢复机制
-- 航点跟随式多点巡检，支持批量下发目标点、自动依次遍历
+> 一句话：**给一组航点，它自己走完。**
 
-## 环境依赖
+## ✨ 效果预览
+
+| Gazebo 仿真环境 | RViz 自主导航 |
+|:---:|:---:|
+| ![Gazebo 仿真环境](docs/images/gazebo_simulation.png) | ![RViz 自主导航](docs/images/rviz_navigation.png) |
+| 差速机器人 + 2D 激光雷达 + 里程计 | 全局路径规划 + 局部避障 + 实时控制 |
+
+## 🚀 功能特性
+
+| 模块 | 能力 | 说明 |
+|------|------|------|
+| 🦾 机器人建模 | 差速驱动 URDF/Xacro | 搭载 2D 激光雷达与里程计，TF 链完整 |
+| 🌍 物理仿真 | Gazebo | 碰撞检测、传感器数据真实模拟 |
+| 🗺️ 激光 SLAM | Cartographer | 实时建图，输出标准二维栅格地图 |
+| 📍 自主定位 | AMCL | 融合激光与里程计，估计全局位姿 |
+| 🧭 导航控制 | Nav2 | 全局规划、局部 DWB 控制、行为树调度、故障恢复 |
+| 🎯 多点巡检 | Waypoint Follower | 批量下发目标点，自动依次遍历 |
+
+## 🧰 环境依赖
 
 - 操作系统：Ubuntu 22.04 LTS
 - ROS 版本：Humble Hawksbill
@@ -27,7 +52,7 @@
   - `gazebo_ros_pkgs`
   - `tf2_ros`、`geometry_msgs`、`sensor_msgs`
 
-## 项目结构
+## 📁 项目结构
 
 ```
 ros2_ws/
@@ -41,12 +66,14 @@ ros2_ws/
 │       └── maps_myrobot/          # SLAM 建图输出
 │           ├── my_map.pgm         # 栅格地图数据
 │           └── my_map.yaml        # 地图元数据配置
+├── docs/
+│   └── images/                    # 演示 GIF 与截图素材
 ├── build/                         # 编译产物（Git 已忽略）
 ├── install/                       # 安装产物（Git 已忽略）
 └── log/                           # 运行日志（Git 已忽略）
 ```
 
-## 快速开始
+## 🏁 快速开始
 
 ### 1. 编译工作空间
 
@@ -62,7 +89,7 @@ source /opt/ros/humble/setup.bash
 source ~/ros2_ws/install/setup.bash
 ```
 
-## 使用教程
+## 📖 使用教程
 
 ### 1. 启动机器人仿真环境
 
@@ -156,7 +183,7 @@ ros2 action send_goal /follow_waypoints nav2_msgs/action/FollowWaypoints "{
 
 任务完成后终端返回 `Result: SUCCEEDED`，即多点巡检链路闭环。
 
-## 核心参数说明
+## ⚙️ 核心参数说明
 
 | 参数 | 所属模块 | 说明 |
 |------|----------|------|
@@ -166,7 +193,30 @@ ros2 action send_goal /follow_waypoints nav2_msgs/action/FollowWaypoints "{
 | `acc_lim_theta` | controller_server | 旋转角加速度上限，降低可减少转向超调 |
 | `default_nav_to_pose_bt_xml` | bt_navigator | 行为树 XML 绝对路径，纯 YAML 不支持 `$(find-pkg)` 语法 |
 
-## 常见问题排查
+## 🔌 核心话题清单
+
+| 话题名 | 消息类型 | 发布者 | 说明 |
+|--------|----------|--------|------|
+| `/scan` | sensor_msgs/LaserScan | Gazebo 激光插件 | 2D 激光雷达数据，10Hz |
+| `/odom` | nav_msgs/Odometry | Gazebo 里程计插件 | 底盘里程计位姿，30Hz |
+| `/map` | nav_msgs/OccupancyGrid | map_server | 静态栅格地图，锁存发布 |
+| `/tf` | tf2_msgs/TFMessage | AMCL / 仿真 | 坐标变换链 |
+| `/plan` | nav_msgs/Path | planner_server | 全局规划路径 |
+| `/local_plan` | nav_msgs/Path | controller_server | 局部实时路径 |
+| `/cmd_vel` | geometry_msgs/Twist | controller_server | 速度控制指令 |
+
+## 🧩 坐标帧链
+
+```
+map → odom → base_link → laser_link
+```
+
+- `map`：全局世界坐标系，AMCL 发布
+- `odom`：里程计坐标系，仿真底盘发布
+- `base_link`：机器人底盘中心
+- `laser_link`：激光雷达安装位置
+
+## 🛠️ 常见问题排查
 
 1. **map_server 已激活，但 RViz 显示 No map received**
    - 静态地图为 `Transient Local` 锁存发布，RViz 的 Map 组件需将 Durability Policy 改为 `Transient Local`
@@ -186,20 +236,9 @@ ros2 action send_goal /follow_waypoints nav2_msgs/action/FollowWaypoints "{
    - 确认 `/navigate_to_pose` 动作服务正常存在
    - 检查目标点是否落在障碍物上或处于不可达区域
 
-## 核心话题清单
-| 话题名 | 消息类型 | 发布者 | 说明 |
-|--------|----------|--------|------|
-| `/scan` | sensor_msgs/LaserScan | Gazebo 激光插件 | 2D 激光雷达数据，10Hz |
-| `/odom` | nav_msgs/Odometry | Gazebo 里程计插件 | 底盘里程计位姿，30Hz |
-| `/map` | nav_msgs/OccupancyGrid | map_server | 静态栅格地图，锁存发布 |
-| `/tf` | tf2_msgs/TFMessage | AMCL / 仿真 | 坐标变换链 |
-| `/plan` | nav_msgs/Path | planner_server | 全局规划路径 |
-| `/local_plan` | nav_msgs/Path | controller_server | 局部实时路径 |
-| `/cmd_vel` | geometry_msgs/Twist | controller_server | 速度控制指令 |
+---
 
-## 坐标帧链
-`map → odom → base_link → laser_link`
-- `map`：全局世界坐标系，AMCL 发布
-- `odom`：里程计坐标系，仿真底盘发布
-- `base_link`：机器人底盘中心
-- `laser_link`：激光雷达安装位置
+<div align="center">
+<p><strong>🦾 从建模到巡检，一条链路跑到底</strong></p>
+<p><sub>如果这个项目帮到了你，欢迎 Star ⭐ 支持</sub></p>
+</div>
